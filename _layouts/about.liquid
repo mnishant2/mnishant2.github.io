@@ -1,0 +1,101 @@
+---
+layout: default
+---
+<div class="post">
+  <article>
+    <header class="home-hero">
+      <div class="home-hero__text">
+        <h1 class="home-hero__name">
+          <span class="marker">{{ site.first_name }}</span> {{ site.last_name }}
+        </h1>
+        <ul class="home-hero__roles">
+          {% for role in page.roles %}
+            <li>
+              {{ role.title }} <span class="where">· {{ role.where }}</span>
+            </li>
+          {% endfor %}
+        </ul>
+        {% if page.now %}
+          <div class="home-hero__now"><span class="pulse" aria-hidden="true"></span>{{ page.now }}</div>
+        {% endif %}
+        <ul class="home-links">
+          <li>
+            <a href="mailto:{{ site.data.socials.email | encode_email }}"><i class="fa-solid fa-envelope"></i>email</a>
+          </li>
+          <li>
+            <a href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}"><i class="ai ai-google-scholar"></i>scholar</a>
+          </li>
+          <li>
+            <a href="https://github.com/{{ site.data.socials.github_username }}"><i class="fa-brands fa-github"></i>github</a>
+          </li>
+          <li>
+            <a href="https://www.linkedin.com/in/{{ site.data.socials.linkedin_username }}"><i class="fa-brands fa-linkedin"></i>linkedin</a>
+          </li>
+          <li>
+            <a href="{{ '/assets/pdf/Nishant_Mishra_CV.pdf' | relative_url }}"><i class="fa-solid fa-file-lines"></i>cv</a>
+          </li>
+        </ul>
+      </div>
+      <div class="home-hero__photo">
+        <img
+          src="{{ page.photo | prepend: '/assets/img/' | relative_url }}"
+          alt="Portrait of {{ site.first_name }} {{ site.last_name }}"
+          width="210"
+          height="210"
+          loading="eager"
+        >
+      </div>
+    </header>
+
+    <div class="home-bio">{{ content }}</div>
+
+    {% if page.interests %}
+      <ul class="interests">
+        {% for i in page.interests %}
+          <li>{{ i }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+
+    <div class="section-head">
+      <span class="idx">01</span>
+      <h2>news</h2>
+      <a class="more" href="{{ '/news/' | relative_url }}">all news →</a>
+    </div>
+    {% include news.liquid limit=7 %}
+
+    <div class="section-head">
+      <span class="idx">02</span>
+      <h2>selected papers</h2>
+      <a class="more" href="{{ '/publications/' | relative_url }}">all papers →</a>
+    </div>
+    <div class="publications">
+      {% bibliography --group_by none --query @*[selected=true]* %}
+    </div>
+
+    {% assign posts_size = site.posts | size %}
+    {% if posts_size > 0 %}
+      <div class="section-head">
+        <span class="idx">03</span>
+        <h2>writing</h2>
+        <a class="more" href="{{ '/blog/' | relative_url }}">all posts →</a>
+      </div>
+      <ul class="news-list">
+        {% for post in site.posts limit: 3 %}
+          <li>
+            <span class="when">{{ post.date | date: '%b %Y' }}</span>
+            <p>
+              {% assign src = post.external_source | default: 'this site' %}
+              <span class="src-badge src-{{ src | slugify }}">{{ src | downcase }}</span>
+              {% if post.redirect contains '://' %}
+                <a href="{{ post.redirect }}">{{ post.title }}</a>
+              {% else %}
+                <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+              {% endif %}
+            </p>
+          </li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  </article>
+</div>

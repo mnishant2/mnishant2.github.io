@@ -1,0 +1,10 @@
+# Feeds that bin/sync_posts.py pulls into _posts/ as link-out entries.
+# Run `python3 bin/sync_posts.py` after publishing somewhere else, then commit.
+# Posts written on this site just go in _posts/ as normal markdown.
+
+- name: Medium
+  rss: https://medium.com/feed/@mnishant2
+
+# Add your Substack once it exists, e.g.
+# - name: Substack
+#   rss: https://YOUR-NAME.substack.com/feed

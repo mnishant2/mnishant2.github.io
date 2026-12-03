@@ -1,0 +1,16 @@
+<div class="news">
+  {% assign news = site.news | reverse %}
+  {% if include.limit %}
+    {% assign news_limit = include.limit %}
+  {% else %}
+    {% assign news_limit = news.size %}
+  {% endif %}
+  <ul class="news-list">
+    {% for item in news limit: news_limit %}
+      <li>
+        <span class="when">{% if item.date_label %}{{ item.date_label }}{% else %}{{ item.date | date: '%b %Y' }}{% endif %}</span>
+        {{ item.content }}
+      </li>
+    {% endfor %}
+  </ul>
+</div>
