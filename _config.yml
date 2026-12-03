@@ -159,7 +159,7 @@ kramdown:
       start_line: 1
 
 # Includes & excludes
-include: ["_pages", "_scripts"]
+include: ["_pages", "_scripts", ".nojekyll"]
 exclude:
   - bin/
   - CONTRIBUTING.md
